@@ -1,0 +1,9 @@
+:root{font:16px/1.55 system-ui,sans-serif;color:#222c32;background:#f4f6f4}*{box-sizing:border-box}
+main{max-width:56rem;margin:auto;padding:clamp(1rem,4vw,3rem)}header,.bar,article{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1{letter-spacing:.04em}h2{font-size:1.25rem}form,article,#migration{background:white;border:1px solid #cbd5cf;border-radius:.65rem;padding:1.2rem}
+label{display:block;margin:.5rem 0;color:#394c44}input,textarea{display:block;width:100%;border:1px solid #9bac9f;border-radius:.35rem;padding:.55rem;font:inherit}
+button{font:inherit;padding:.45rem .9rem;border-radius:.4rem;color:white;background:#205a47;border:0;cursor:pointer}
+button:disabled{opacity:.5}a{color:#155942}p{overflow-wrap:anywhere}article{margin:.5rem 0}article strong{overflow-wrap:anywhere}article div:first-child{flex:1;min-width:12rem}article p{margin:.25rem 0}
+dialog{width:min(36rem,96vw);max-height:90vh;border:0;padding:0;border-radius:.65rem}dialog::backdrop{background:#14241ba8}
+fieldset{border:1px solid #cbd5cf;margin:1rem 0}fieldset input[type=checkbox]{display:inline-block;width:auto;margin-right:.4rem}#tagList{max-height:12rem;overflow:auto}
+[hidden]{display:none!important}#status,#editStatus{color:#69471c}

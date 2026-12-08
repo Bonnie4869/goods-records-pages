@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>购买商品记录</title><link rel="stylesheet" href="style.css">
+<main>
+<header><h1>购买商品记录</h1><button id="logout" hidden>断开连接</button></header>
+<form id="login"><h2>连接私有账本</h2>
+<label>GitHub 仓库<input id="repository" value="Bonnie4869/goods-records-data" required pattern="[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+"></label>
+<label>GitHub 访问令牌<input id="token" type="password" autocomplete="off" required></label>
+<p>使用仅授权数据仓库、具有 Contents 读写权限的细粒度令牌。令牌只在当前页面有效。</p>
+<button>连接</button> <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">创建令牌</a></form>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="ledger" hidden><div class="bar"><label>搜索商品、店铺或标签<input id="search" type="search"></label><button id="new">新增商品</button><button id="reload">刷新</button></div>
+<p id="summary"></p><div id="items"></div>
+<section id="migration"><h2>迁入已有账本</h2><p>从原网站登录后下载商品、订单和标签，再选择下载的 JSON 文件。</p>
+<a href="https://purchase-ledger-ovan.onrender.com/products/pages-export.json" target="_blank" rel="noreferrer">从 Render 导出我的账本</a>
+<label>导入到空账本<input id="importFile" type="file" accept=".json,application/json"></label></section>
+</section>
+<dialog id="editor"><form id="edit"><h2 id="editTitle"></h2><div id="fields"></div>
+<fieldset><legend>标签</legend><div id="tagList"></div><label>新增标签（每行一个，可写成 作品：名称）<textarea id="newTags"></textarea></label></fieldset>
+<p id="editStatus" role="status"></p><div class="bar"><button>保存到 GitHub</button><button type="button" id="cancel">取消</button></div></form></dialog>
+</main><script src="app.js" type="module"></script></html>
