@@ -78,13 +78,49 @@ async function save(next) {
   await repo.save(next); ledger = next; draw();
   $("status").textContent = "已保存到私有 GitHub 仓库。";
 }
-$("login").onsubmit = e => {e.preventDefault(); run(async () => {
-  const session = new Repository($("repository").value.trim(), $("token").value.trim());
+const loginKey = "goods-records-pages.remembered-login.v1";
+async function connect(name, token) {
+  const session = new Repository(name, token);
   const data = await session.load(); repo = session; ledger = data; $("token").value = "";
   $("login").hidden = true; $("ledger").hidden = $("logout").hidden = false; draw();
-  $("status").textContent = "已连接 " + $("repository").value;
+  $("status").textContent = "已连接 " + name;
+}
+$("login").onsubmit = e => {e.preventDefault(); run(async () => {
+  const name = $("repository").value.trim(), token = $("token").value.trim();
+  const remember = $("remember").checked;
+  await connect(name, token);
+  try {
+    if (remember) localStorage.setItem(loginKey, JSON.stringify({name, token}));
+    else localStorage.removeItem(loginKey);
+  } catch {
+    $("status").textContent = "已连接。浏览器阻止了登录设置的保存。";
+  }
 });};
-$("logout").onclick = () => location.reload();
+$("logout").onclick = () => {
+  try { localStorage.removeItem(loginKey); }
+  catch { $("status").textContent = "请在浏览器中清除此网站的数据以退出登录。"; return; }
+  location.reload();
+};
+window.addEventListener("storage", event => {
+  if (repo && (event.key === loginKey || event.key === null)) location.reload();
+});
+async function restoreLogin() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(loginKey)); } catch { return; }
+  if (typeof saved?.name !== "string" || typeof saved.token !== "string") return;
+  $("repository").value = saved.name; $("remember").checked = true;
+  await run(async () => {
+    try { await connect(saved.name, saved.token); }
+    catch (err) {
+      if (err.status === 401) {
+        localStorage.removeItem(loginKey);
+        throw Error("保存的令牌已失效，请输入新令牌重新连接。");
+      }
+      throw err;
+    }
+  });
+}
+restoreLogin();
 $("reload").onclick = () => run(async () => {ledger = await repo.load(); draw(); $("status").textContent = "已读取最新账本。";});
 $("new").onclick = () => openEditor(null);
 $("search").oninput = () => { if (!busy) draw(); };

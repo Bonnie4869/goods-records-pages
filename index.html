@@ -3,11 +3,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <title>购买商品记录</title><link rel="stylesheet" href="style.css">
 <main>
-<header><h1>购买商品记录</h1><button id="logout" hidden>断开连接</button></header>
+<header><h1>购买商品记录</h1><button id="logout" hidden>退出登录</button></header>
 <form id="login"><h2>连接私有账本</h2>
 <label>GitHub 仓库<input id="repository" value="Bonnie4869/goods-records-data" required pattern="[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+"></label>
 <label>GitHub 访问令牌<input id="token" type="password" autocomplete="off" required></label>
-<p>使用仅授权数据仓库、具有 Contents 读写权限的细粒度令牌。令牌只在当前页面有效。</p>
+<p>使用仅授权数据仓库、具有 Contents 读写权限的细粒度令牌。</p>
+<label class="remember"><input id="remember" type="checkbox">在这台设备上记住我</label>
+<small>勾选会将令牌保存在此浏览器，仅限自己的设备使用。同一域名的其他网页也能访问此存储。</small>
 <button>连接</button> <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">创建令牌</a></form>
 <p id="status" role="status" aria-live="polite"></p>
 <section id="ledger" hidden><div class="bar"><label>搜索商品、店铺或标签<input id="search" type="search"></label><button id="new">新增商品</button><button id="reload">刷新</button></div>

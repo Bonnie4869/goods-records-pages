@@ -39,7 +39,7 @@ export class Repository {
   }
   async checkRepo() {
     const res = await this.request("");
-    if (!res.ok) throw Error("无法访问仓库，请核对仓库名和令牌权限（" + res.status + "）。");
+    if (!res.ok) throw Object.assign(Error("无法访问仓库，请核对仓库名和令牌权限（" + res.status + "）。"), {status:res.status});
     const meta = await res.json();
     if (!meta.private) throw Error("请使用私有数据仓库。");
     return meta.default_branch;
